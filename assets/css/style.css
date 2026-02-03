@@ -1,12 +1,7 @@
-/* assets/css/style.css */
-
 :root {
     --primary-color: #4a90e2;
-    /* Nice Blue */
     --secondary-color: #2c3e50;
-    /* Dark Blue/Grey */
     --accent-color: #e74c3c;
-    /* Red for actions */
     --background-color: #f4f7f6;
     --text-color: #333;
     --white: #ffffff;
@@ -24,7 +19,7 @@ body {
     line-height: 1.6;
 }
 
-/* Navbar */
+
 .navbar {
     background-color: var(--secondary-color);
     color: var(--white);
@@ -52,14 +47,13 @@ body {
     font-weight: bold;
 }
 
-/* Container */
 .container {
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 20px;
 }
 
-/* Cards */
+
 .card {
     background: var(--white);
     border-radius: var(--border-radius);
@@ -76,11 +70,9 @@ body {
     margin-top: 40px;
 }
 
-/* Forms */
 .form-group {
     margin-bottom: 1.5rem;
     position: relative;
-    /* Base for absolute positioned elements like search results */
 }
 
 label {
@@ -101,7 +93,6 @@ textarea {
     border-radius: 4px;
     font-size: 1rem;
     box-sizing: border-box;
-    /* Fix padding issue */
 }
 
 input:focus,
@@ -110,7 +101,7 @@ select:focus {
     outline: none;
 }
 
-/* Buttons */
+
 .btn {
     display: inline-block;
     padding: 10px 20px;
@@ -152,7 +143,7 @@ select:focus {
     font-size: 0.9rem;
 }
 
-/* Tables */
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -180,7 +171,7 @@ tr:hover {
     background-color: #f9f9f9;
 }
 
-/* Login Page Center */
+
 .login-wrapper {
     display: flex;
     justify-content: center;
@@ -193,7 +184,7 @@ tr:hover {
     max-width: 400px;
 }
 
-/* Flash Messages */
+
 .alert {
     padding: 15px;
     margin-bottom: 20px;
@@ -213,7 +204,7 @@ tr:hover {
     border-color: #ebccd1;
 }
 
-/* Search Results (Autocomplete) */
+
 #search-results {
     position: absolute;
     background: white;
@@ -240,7 +231,6 @@ tr:hover {
 }
 
 
-/* Footer */
 .footer {
     text-align: center;
     padding: 30px 0;

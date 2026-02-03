@@ -18,7 +18,7 @@ try {
         header("Location: index.php");
 
     } elseif ($type === 'author') {
-        // Optional: Check connection to books before delete or rely on DB Constraint
+        //  Check connection to books before delete or rely on DB Constraint
         $stmt = $pdo->prepare("DELETE FROM authors WHERE id = ?");
         $stmt->execute([$id]);
         set_flash_message('success', 'Author deleted successfully.');

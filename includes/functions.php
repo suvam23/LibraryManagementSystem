@@ -54,4 +54,16 @@ function get_flash_message() {
     }
     return null;
 }
+
+// Validate password: at least 6 characters and 1 special character
+
+function validate_password($password) {
+    if (strlen($password) < 6) {
+        return "Password must be at least 6 characters long.";
+    }
+    if (!preg_match('/[^a-zA-Z0-9]/', $password)) {
+        return "Password must contain at least one special character.";
+    }
+    return true;
+}
 ?>

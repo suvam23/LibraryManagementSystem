@@ -64,16 +64,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($stmt->fetch()) {
                  set_flash_message('error', 'Username already exists.');
             } else {
-                $passwordHash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-                $stmt = $pdo->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
-                $stmt->execute([
-                    sanitize($_POST['username']), 
-                    $passwordHash, 
-                    $_POST['role']
-                ]);
-                set_flash_message('success', 'User added successfully!');
-                header("Location: users.php");
-                exit;
+                $passwordErr = validate_password($_POST['password']);
+                if ($passwordErr !== true) {
+                    set_flash_message('error', $passwordErr);
+                } else {
+                    $passwordHash = password_hash($_POST['password'], PASSWORD_DEFAULT);
+                    $stmt = $pdo->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
+                    $stmt->execute([
+                        sanitize($_POST['username']), 
+                        $passwordHash, 
+                        $_POST['role']
+                    ]);
+                    set_flash_message('success', 'User added successfully!');
+                    header("Location: users.php");
+                    exit;
+                }
             }
         }
     } catch (PDOException $e) {
@@ -141,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" name="password" required>
+                <input type="password" name="password" required minlength="6" pattern=".*[^a-zA-Z0-9].*" title="Password must be at least 6 characters long and contain at least one special character.">
             </div>
             <div class="form-group">
                 <label>Role</label>

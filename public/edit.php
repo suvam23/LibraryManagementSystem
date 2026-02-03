@@ -81,6 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $params = [sanitize($_POST['username']), $_POST['role']];
             
             if (!empty($_POST['password'])) {
+                $passwordErr = validate_password($_POST['password']);
+                if ($passwordErr !== true) {
+                    set_flash_message('error', $passwordErr);
+                    header("Location: edit.php?type=user&id=$id");
+                    exit;
+                }
                 $query .= ", password=?";
                 $params[] = password_hash($_POST['password'], PASSWORD_DEFAULT);
             }
@@ -161,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div class="form-group">
                 <label>Password (Leave blank to keep current)</label>
-                <input type="password" name="password">
+                <input type="password" name="password" minlength="6" pattern=".*[^a-zA-Z0-9].*" title="Password must be at least 6 characters long and contain at least 1 special character.">
             </div>
             <div class="form-group">
                 <label>Role</label>

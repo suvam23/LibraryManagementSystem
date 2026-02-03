@@ -33,7 +33,7 @@ if (!empty($_GET)) {
     
     $params = [];
 
-    // Simple Search (Title or Author)
+    // Simple Search 
     if (!empty($_GET['q_simple'])) {
         $query .= " AND (b.title LIKE ? OR a.name LIKE ?)";
         $searchVal = "%" . $_GET['q_simple'] . "%";
@@ -52,7 +52,7 @@ if (!empty($_GET)) {
         $params[] = $_GET['q_year'];
     }
 
-    // Specific field searches (if used)
+    // Specific field searches 
     if (!empty($_GET['q_title'])) {
         $query .= " AND b.title LIKE ?";
         $params[] = "%" . $_GET['q_title'] . "%";
@@ -69,7 +69,7 @@ $categories = $pdo->query("SELECT * FROM categories ORDER BY category_name")->fe
 <?php require_once '../includes/header.php'; ?>
 
 <style>
-    /* Localized Layout Styles */
+   
     .search-layout-wrapper {
         padding: 20px;
     }
